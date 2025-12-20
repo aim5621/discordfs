@@ -19,13 +19,13 @@ impl FType {
     }
 }
 
-struct FileInfo {
-    id: u64,            
-    parent_id: Option<u64>,
-    name: String,
-    file_type: FType,
-    perms: u16,
-    size: u64,
+pub struct FileInfo {
+    pub id: u64,            
+    pub parent_id: Option<u64>,
+    pub name: String,
+    pub file_type: FType,
+    pub perms: u16,
+    pub size: u64,
 } // ID will act as the inode and will also be the discord message ID
 
 struct DB {
@@ -51,6 +51,14 @@ impl DB {
             "INSERT INTO files (id, parent_id, name, file_type, perms, size)
             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
             params![file.id, file.parent_id, file.name, file.file_type, file.perms, file.size],
+        )?;
+        Ok(())
+    }
+    fn delete(&self, file: FileInfo) {
+        self.conn.execute(
+            "DELETE FROM files 
+            WHERE id = ?1",
+            params![file.id],
         )?;
         Ok(())
     }

@@ -9,7 +9,7 @@
       root= "~/Projects/discordfs";
     in {
       devShell.${system} = pkgs.mkShell {
-        buildInputs = with pkgs; [rustc cargo rustfmt clippy rust-analyzer];
+        buildInputs = with pkgs; [rustc cargo rustfmt clippy]; 
         shellHook = ''
           alias root='cd ${root}'
           alias src='cd ${root}/discordfs/src'
