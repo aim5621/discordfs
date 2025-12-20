@@ -3,5 +3,5 @@ discordfs/target/
 
 **/*.rs.bk
 
-./discordfs/Cargo.lock
+discordfs/Cargo.lock
 
