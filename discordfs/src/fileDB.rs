@@ -12,7 +12,7 @@ impl FType {
         }
     }
     fn from_int(n: u8) -> FType {
-        match self {
+        match n {
             1 => FType::file,
             2 => FType::directory,
         }
@@ -44,11 +44,14 @@ impl DB {
             )",
             ()
         )?;
-        Ok(db {conn});
+        Ok(db { conn });
     }
     fn insert(&self, file: FileInfo) {
        self.conn.execute(
-            "INSERT INTO files"
+            "INSERT INTO files (id, parent_id, name, file_type, perms, size)
+            VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![file.id, file.parent_id, file.name, file.file_type, file.perms, file.size],
         )?;
+        Ok(())
     }
 }
